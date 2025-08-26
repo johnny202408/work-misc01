@@ -20,20 +20,19 @@ resource "azurerm_container_app" "example" {
   resource_group_name = azurerm_resource_group.example.name
   location            = azurerm_resource_group.example.location
   container_app_environment_id = azurerm_container_app_environment.example.id
+  revision_mode = "Single"
 
-  container {
-    name   = "mycontainer"
-    image  = "mcr.microsoft.com/azuredocs/containerapps-helloworld:latest"
-    cpu    = 0.5
-    memory = "1.0Gi"
-    env {
-      name  = "ENV_VAR_NAME"
-      value = "value"
+  template {
+    container {
+      name   = "mycontainer"
+      image  = "mcr.microsoft.com/azuredocs/containerapps-helloworld:latest"
+      cpu    = 0.5
+      memory = "1.0Gi"
+      env {
+        name  = "ENV_VAR_NAME"
+        value = "value"
+      }
     }
-  }
-
-  dapr {
-    enabled = false
   }
 
   scale {
@@ -47,5 +46,10 @@ resource "azurerm_container_app" "example" {
         }
       }
     }
+  }
+
+  dapr {
+    app_id  = "example-app-id"
+    enabled = false
   }
 }

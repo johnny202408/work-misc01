@@ -55,3 +55,28 @@ Overall, GStreamer provides flexible streaming pipelines that can integrate with
 [12](https://stackoverflow.com/questions/41550901/how-to-stream-via-rtmp-using-gstreamer)
 [13](https://www.reddit.com/r/gstreamer/comments/zh2z40/help_need_help_with_streaming_screen_to_rtmp/)
 [14](https://gstreamer.freedesktop.org/documentation/tutorials/basic/streaming.html)
+
+
+
+AWS Elemental MediaConnect is a managed service designed for reliable, secure, and flexible live video transport. The core concept in MediaConnect is a "flow," which is a live video transport pipeline established between a source and one or multiple output destinations. A flow ingests live video content, transports it through the AWS Cloud with high quality and low latency, and distributes it to various end points such as other AWS services, partner services, or on-premises locations.
+
+The MediaConnect flow workflow includes:
+
+- An ingest point: where live video from an on-premises encoder or another source enters MediaConnect.
+- Transport: MediaConnect adds a quality-of-service layer over standard IP networks to maintain stream integrity and enable packet recovery, supporting protocols such as RTP, RIST, Zixi, and SRT for resilient transmission.
+- Distribution: the flow can have multiple outputs sending the live video stream to AWS services (e.g., MediaLive for processing), other AWS Regions, partner AWS accounts (via entitlements), or back to on-premises systems through MediaConnect Gateway.
+- Monitoring and control: MediaConnect provides monitoring through CloudWatch and a graphical workflow monitor to visualize and manage live streams.
+- Security: flows support AES encryption and access control via entitlements for secure content sharing.
+
+In summary, a MediaConnect flow is the live video pipeline connecting a source to one or more destinations with resilient transport, monitoring, and security features, enabling broadcasters to build scalable and reliable live video workflows on AWS.[1][2][4]
+
+[1](https://aws.amazon.com/mediaconnect/features/)
+[2](https://docs.aws.amazon.com/mediaconnect/latest/ug/what-is.html)
+[3](https://aws.amazon.com/mediaconnect/)
+[4](https://pages.awscloud.com/rs/112-TZM-766/images/GEN_a-practical-guide-to-aws-media-services.pdf)
+[5](https://www.youtube.com/watch?v=x0Q8uQRLyMI)
+[6](https://www.youtube.com/watch?v=3kMqz9ncCqE)
+[7](https://docs.aws.amazon.com/mediaconnect/latest/ug/media-streams.html)
+[8](https://www.w3schools.com/training/aws/introduction-to-aws-elemental-mediaconnect.php)
+
+
